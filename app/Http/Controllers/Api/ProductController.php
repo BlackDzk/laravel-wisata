@@ -13,9 +13,8 @@ class ProductController extends Controller
     {
         $products = Product::with('category')->when($request->status, function ($query) use ($request) {
             $query->where('status', 'like', "%{$request->status}%");
-        })->orderBy('favorite', 'desc')
+        })->orderBy('favorite', 'desc')->get();
 
-            ->get();
         return response()->json(['status' => 'success', 'data' => $products], 200);
     }
 
@@ -47,7 +46,7 @@ class ProductController extends Controller
         //upload image
         if ($request->file('image')) {
             $image = $request->file('image');
-            $image->storeAs('public/products', $product->id . '.png');
+            $image->storeAs('products', $product->id . '.png');
             $product->image = $product->id . '.png';
             $product->save();
         }
@@ -93,7 +92,7 @@ class ProductController extends Controller
         //upload image
         // if ($request->file('image')) {
         //     $image = $request->file('image');
-        //     $image->storeAs('public/products', $product->id . '.png');
+        //     $image->storeAs('products', $product->id . '.png');
         //     $product->image = $product->id . '.png';
         //     $product->save();
         // }
