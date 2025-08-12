@@ -14,12 +14,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory(10)->create();
+        User::factory(1000)->create();
 
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
             'password' => Hash::make('password'),
         ]);
+
+        //category factory 2
+        \App\Models\Category::factory(20)->create();
+
+        //product factory 2
+        \App\Models\Product::factory(100)->create();
     }
 }

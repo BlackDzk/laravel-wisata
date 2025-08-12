@@ -1,37 +1,43 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
     //index
     public function index(Request $request)
-{
-    $query = User::query();
+    {
+        $query = User::query();
 
-    // Ambil nilai sort dan order dari request
-    $sort = $request->get('sort', 'created_at'); // default sort
-    $order = $request->get('order', 'desc');     // default order
+                                                      // Ambil nilai sort dan order dari request
+        $sort  = $request->get('sort', 'created_at'); // default sort
+        $order = $request->get('order', 'desc');      // default order
 
-    // Validasi nama kolom dan order
-    $allowedSorts = ['name', 'email', 'phone', 'role', 'created_at'];
-    $allowedOrder = ['asc', 'desc'];
+        // Validasi nama kolom dan order
+        $allowedSorts = ['name', 'email', 'phone', 'role', 'created_at'];
+        $allowedOrder = ['asc', 'desc'];
 
-    if (in_array($sort, $allowedSorts) && in_array($order, $allowedOrder)) {
-        $query->orderBy($sort, $order);
+        if (in_array($sort, $allowedSorts) && in_array($order, $allowedOrder)) {
+            $query->orderBy($sort, $order);
+        }
+
+        $users = DB::table('users')->when($request->keyword, function ($query) use ($request) {
+            $query->where('name', 'like', "%{$request->keyword}%")
+                ->orWhere('email', 'like', "%{$request->keyword}%")
+                ->orWhere('phone', 'like', "%{$request->keyword}%");
+        })->orderBy('id', 'desc')->paginate(10)->appends($request->query());
+
+        // Ambil data paginated
+        // $users = $query->paginate(10)->appends($request->query());
+
+        return view('pages.users.index', compact('users', 'sort', 'order'));
     }
 
-    // Ambil data paginated
-    $users = $query->paginate(10)->appends($request->query());
-
-    return view('pages.users.index', compact('users', 'sort', 'order'));
-}
-
-     //create
+    //create
     public function create()
     {
         return view('pages.users.create');
@@ -41,11 +47,11 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required',
-            'email' => 'required|email|unique:users',
+            'name'     => 'required',
+            'email'    => 'required|email|unique:users',
             'password' => 'required|min:6',
-            'phone' => 'required',
-            'role' => 'required',
+            'phone'    => 'required',
+            'role'     => 'required',
         ]);
 
         User::create($request->all());
@@ -62,9 +68,9 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
 
-        $user->name = $request->name;
+        $user->name  = $request->name;
         $user->email = $request->email;
-        $user->role = $request->role;
+        $user->role  = $request->role;
         $user->save();
 
         //check if phone is not empty

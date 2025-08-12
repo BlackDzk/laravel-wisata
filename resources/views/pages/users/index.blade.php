@@ -50,18 +50,24 @@
 
                                 <!-- Search Form -->
                                 <div class="float-right">
-                                    <form method="GET" action="{{ route('users.index') }}">
+                                    <form method="GET" action="{{ route('users.index') }}" class="form-inline">
                                         <div class="input-group">
                                             <input type="text" class="form-control" placeholder="Search" name="keyword"
                                                 value="{{ request()->get('keyword') }}">
                                             <input type="hidden" name="sort" value="{{ $sort }}">
                                             <input type="hidden" name="order" value="{{ $order }}">
                                             <div class="input-group-append">
-                                                <button class="btn btn-primary"><i class="fas fa-search"></i></button>
+                                                <button class="btn btn-primary mr-1" type="submit">
+                                                    <i class="fas fa-search"></i>
+                                                </button>
+                                                <a href="{{ route('users.index') }}" class="btn btn-secondary">
+                                                    <i class="fas fa-sync-alt"></i>
+                                                </a>
                                             </div>
                                         </div>
                                     </form>
                                 </div>
+
 
                                 <div class="clearfix mb-3"></div>
 
@@ -70,42 +76,52 @@
                                         <thead>
                                             <tr>
                                                 <th>
-                                                    <a href="{{ route('users.index', array_merge(request()->query(), ['sort' => 'name', 'order' => $sort === 'name' ? $newOrder : 'asc'])) }}">
+                                                    <a
+                                                        href="{{ route('users.index', array_merge(request()->query(), ['sort' => 'name', 'order' => $sort === 'name' ? $newOrder : 'asc'])) }}">
                                                         Name
                                                         @if ($sort === 'name')
-                                                            <i class="fas fa-sort-{{ $order === 'asc' ? 'up' : 'down' }}"></i>
+                                                            <i
+                                                                class="fas fa-sort-{{ $order === 'asc' ? 'up' : 'down' }}"></i>
                                                         @endif
                                                     </a>
                                                 </th>
                                                 <th>
-                                                    <a href="{{ route('users.index', array_merge(request()->query(), ['sort' => 'email', 'order' => $sort === 'email' ? $newOrder : 'asc'])) }}">
+                                                    <a
+                                                        href="{{ route('users.index', array_merge(request()->query(), ['sort' => 'email', 'order' => $sort === 'email' ? $newOrder : 'asc'])) }}">
                                                         Email
                                                         @if ($sort === 'email')
-                                                            <i class="fas fa-sort-{{ $order === 'asc' ? 'up' : 'down' }}"></i>
+                                                            <i
+                                                                class="fas fa-sort-{{ $order === 'asc' ? 'up' : 'down' }}"></i>
                                                         @endif
                                                     </a>
                                                 </th>
                                                 <th>
-                                                    <a href="{{ route('users.index', array_merge(request()->query(), ['sort' => 'phone', 'order' => $sort === 'phone' ? $newOrder : 'asc'])) }}">
+                                                    <a
+                                                        href="{{ route('users.index', array_merge(request()->query(), ['sort' => 'phone', 'order' => $sort === 'phone' ? $newOrder : 'asc'])) }}">
                                                         Phone
                                                         @if ($sort === 'phone')
-                                                            <i class="fas fa-sort-{{ $order === 'asc' ? 'up' : 'down' }}"></i>
+                                                            <i
+                                                                class="fas fa-sort-{{ $order === 'asc' ? 'up' : 'down' }}"></i>
                                                         @endif
                                                     </a>
                                                 </th>
                                                 <th>
-                                                    <a href="{{ route('users.index', array_merge(request()->query(), ['sort' => 'role', 'order' => $sort === 'role' ? $newOrder : 'asc'])) }}">
+                                                    <a
+                                                        href="{{ route('users.index', array_merge(request()->query(), ['sort' => 'role', 'order' => $sort === 'role' ? $newOrder : 'asc'])) }}">
                                                         Position
                                                         @if ($sort === 'role')
-                                                            <i class="fas fa-sort-{{ $order === 'asc' ? 'up' : 'down' }}"></i>
+                                                            <i
+                                                                class="fas fa-sort-{{ $order === 'asc' ? 'up' : 'down' }}"></i>
                                                         @endif
                                                     </a>
                                                 </th>
                                                 <th>
-                                                    <a href="{{ route('users.index', array_merge(request()->query(), ['sort' => 'created_at', 'order' => $sort === 'created_at' ? $newOrder : 'asc'])) }}">
+                                                    <a
+                                                        href="{{ route('users.index', array_merge(request()->query(), ['sort' => 'created_at', 'order' => $sort === 'created_at' ? $newOrder : 'asc'])) }}">
                                                         Created At
                                                         @if ($sort === 'created_at')
-                                                            <i class="fas fa-sort-{{ $order === 'asc' ? 'up' : 'down' }}"></i>
+                                                            <i
+                                                                class="fas fa-sort-{{ $order === 'asc' ? 'up' : 'down' }}"></i>
                                                         @endif
                                                     </a>
                                                 </th>
@@ -119,7 +135,8 @@
                                                     <td>{{ $user->email }}</td>
                                                     <td>{{ $user->phone }}</td>
                                                     <td>{{ $user->role }}</td>
-                                                    <td>{{ $user->created_at->format('Y-m-d H:i') }}</td>
+                                                    {{-- <td>{{ $user->created_at->format('Y-m-d H:i') }}</td> --}}
+                                                    <td>{{ $user->created_at }}</td>
                                                     <td>
                                                         <div class="d-flex justify-content-center">
                                                             <a href="{{ route('users.edit', $user->id) }}"
@@ -131,7 +148,8 @@
                                                                 method="POST" class="ml-2">
                                                                 @csrf
                                                                 @method('DELETE')
-                                                                <button class="btn btn-sm btn-danger btn-icon confirm-delete">
+                                                                <button
+                                                                    class="btn btn-sm btn-danger btn-icon confirm-delete">
                                                                     <i class="fas fa-times"></i> Delete
                                                                 </button>
                                                             </form>
